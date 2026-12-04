@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aquishi · Fusión Asiática Ecuatoriana | Valle de los Chillos</title>
-  <meta name="description" content="Aquishi, fusión asiática ecuatoriana en VIU Plaza, Valle de los Chillos. Abierto todos los días de 13:00 a 22:30. Ramen, sushi, rollos ecuatorianos, cócteles y el Festival del Chuchaqui los sábados. Reservas por WhatsApp 098 449 7018.">
+  <meta name="description" content="Aquishi, fusión asiática ecuatoriana en VIU Plaza, Valle de los Chillos. Abierto de martes a domingo; +110 parqueaderos cubiertos. Ramen, sushi, rollos ecuatorianos, cócteles y el Festival del Chuchaqui los fines de semana. Reservas por WhatsApp 098 449 7018.">
   <link rel="canonical" href="https://aquishi.com/">
   <meta property="og:type" content="restaurant">
   <meta property="og:title" content="Aquishi · Fusión Asiática Ecuatoriana">
@@ -43,11 +43,13 @@
     },
     "geo": { "@type": "GeoCoordinates", "latitude": -0.2989577, "longitude": -78.4516981 },
     "hasMap": "https://www.google.com/maps/place/AQUISHI/@-0.2989577,-78.4516981,17z",
-    "openingHoursSpecification": [{
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      "opens": "13:00", "closes": "22:30"
-    }]
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday"], "opens": "13:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday","Friday"], "opens": "13:00", "closes": "23:59" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "23:59" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "18:00" }
+    ],
+    "amenityFeature": { "@type": "LocationFeatureSpecification", "name": "+110 parqueaderos cubiertos con seguridad", "value": true }
   }
   </script>
 
@@ -116,6 +118,9 @@
     .manifiesto { max-width: 760px; margin: 60px auto 0; text-align: center; text-transform: uppercase; }
     .manifiesto p { font-size: clamp(.88rem, 1.6vw, 1.02rem); letter-spacing: .14em; line-height: 2.1; margin-bottom: 34px; color: var(--tenue); }
     .manifiesto .fuerte { font-family: var(--serif); text-transform: none; font-style: italic; font-weight: 700; color: var(--blanco); font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: 0; line-height: 1.4; }
+    .manifiesto em.rojo { color: var(--rojo); }
+    .aquisi { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-family: var(--serif); font-style: italic; font-weight: 800; text-transform: none; letter-spacing: 0; font-size: clamp(1.7rem, 4.4vw, 2.9rem); line-height: 1.15; }
+    .aquisi b { color: var(--rojo); font-weight: 800; }
     .manifiesto .cita { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 30px 0; color: var(--blanco); }
 
     /* Menú */
@@ -136,6 +141,8 @@
     .item strong { font-weight: 500; font-size: .95rem; }
     .item small { display: block; color: var(--tenue); font-size: .78rem; margin-top: 2px; }
     .precio { font-weight: 700; white-space: nowrap; }
+    .item .tag { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--rojo); margin-top: 4px; }
+    .item .det { display: block; color: var(--tenue); font-size: .82rem; line-height: 1.55; margin-top: 4px; }
     .lista { margin-top: 14px; }
     .mini { font-size: .66rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--rojo); margin: 22px 0 2px; }
     .foto-plato { width: 100%; align-self: center; aspect-ratio: 1 / 1;background-size: cover; background-position: center; border: 1px solid var(--linea); }
@@ -162,6 +169,11 @@
     .direccion small { display: block; font-family: var(--sans); font-style: normal; font-weight: 500; font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; color: var(--tenue); margin-top: 12px; }
     .ventajas { list-style: none; margin: 34px 0; }
     .ventajas li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linea); font-size: .95rem; }
+    .horario-tabla { flex: 1; }
+    .horario-tabla div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+    .horario-tabla b { font-weight: 600; white-space: nowrap; }
+    .horario-tabla .cerrado { color: var(--tenue); }
+    .ventajas li { align-items: flex-start; }
     .ventajas svg { width: 22px; height: 22px; fill: var(--rojo); flex: none; }
     .botones { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -262,7 +274,7 @@
     <div class="hero-texto">
       <h1><img class="hero-logo" src="img/logo.png" alt="Aquishi – Fusión asiática ecuatoriana"></h1>
       <p class="claim">Asia en el plato,<br><em>Ecuador en el alma.</em></p>
-      <p class="lugar">VIU Plaza · Valle de los Chillos · Todos los días 13:00 – 22:30</p>
+      <p class="lugar">VIU Plaza · Valle de los Chillos · +110 parqueaderos cubiertos</p>
       <div class="ctas">
         <a href="https://wa.me/593984497018?text=Hola%20Aquishi%2C%20quisiera%20hacer%20una%20reserva" class="btn rojo" target="_blank" rel="noopener">Reservar por WhatsApp</a>
         <a href="#menu" class="btn">Ver menú</a>
@@ -282,7 +294,12 @@
         <p class="revela">El ramen se encontró con la panceta.<br>El sushi se enrolló con el encebollado.<br>El llapingacho aprendió a usar palillos.</p>
         <p class="cita revela">Técnica oriental. Sabor ecuatoriano.<br>Cero complicaciones.</p>
         <p class="revela">Hacemos fusión asiática ecuatoriana para compartir,<br>para el antojo de la semana<br>y para el sábado después de la farra.</p>
-        <p class="fuerte revela">Aquí sí.</p>
+        <p class="fuerte revela">AQUISHI es <em class="rojo">Aquí sí.</em></p>
+        <div class="aquisi revela">
+          <span>Aqui<b>shi</b> como.</span>
+          <span>Aqui<b>shi</b> bebo.</span>
+          <span>Aqui<b>shi</b> me gusta.</span>
+        </div>
       </div>
     </div>
   </section>
@@ -294,7 +311,7 @@
       <h2 class="titulo-sec revela">Menú</h2>
 
       <div class="tabs revela" role="tablist">
-        <button class="tab activo" data-panel="comida" role="tab">Comida</button>
+        <button class="tab activo" data-panel="comida" role="tab">Cocina</button>
         <button class="tab" data-panel="bebidas" role="tab">Bebidas</button>
       </div>
 
@@ -304,13 +321,13 @@
           <div class="grupo revela">
             <h3>Cocina oriental</h3>
             <div class="lista">
-              <div class="item"><div><strong>Yakimeshi</strong><small>Platón</small></div><span class="precio">$8,50</span></div>
-              <div class="item"><div><strong>Ramen</strong><small>Panceta de cerdo · pollo · mix de mariscos</small></div><span class="precio">$9,50</span></div>
-              <div class="item"><div><strong>Gyozas</strong><small>4 unidades + salsa</small></div><span class="precio">$5,00</span></div>
-              <div class="item"><div><strong>Katsudon</strong><small>Tazón</small></div><span class="precio">$9,50</span></div>
-              <div class="item"><div><strong>Yakisoba</strong><small>Plato</small></div><span class="precio">$8,90</span></div>
-              <div class="item"><div><strong>Pan bao</strong><small>1 bao</small></div><span class="precio">$5,50</span></div>
-              <div class="item"><div><strong>Rollitos primavera</strong><small>3 rollitos + salsa</small></div><span class="precio">$3,90</span></div>
+              <div class="item"><div><strong>Yakimeshi</strong><span class="tag">Platón</span><span class="det">Arroz al wok con soja, sésamo y vegetales; umami limpio y textura suelta.</span></div><span class="precio">$8,50</span></div>
+              <div class="item"><div><strong>Ramen</strong><span class="tag">Panceta de cerdo · Pollo · Mix de mariscos</span><span class="det">Fondo aromático con kombu y katsuobushi, tare dulce-salada y huevo marinado.</span></div><span class="precio">$9,50</span></div>
+              <div class="item"><div><strong>Gyozas</strong><span class="tag">4 unidades + salsa · Cerdo, camarón o pollo</span><span class="det">Masa fina y relleno jugoso; crujientes por fuera y tiernas por dentro.</span></div><span class="precio">$5,00</span></div>
+              <div class="item"><div><strong>Katsudon</strong><span class="tag">Tazón · Cerdo o pollo</span><span class="det">Empanizado en panko con salsa japonesa que abraza el arroz y el huevo.</span></div><span class="precio">$9,50</span></div>
+              <div class="item"><div><strong>Yakisoba</strong><span class="tag">Plato</span><span class="det">Fideos yakisoba salteados con pollo y camarón, vegetales y toppings aromáticos.</span></div><span class="precio">$8,90</span></div>
+              <div class="item"><div><strong>Pan bao</strong><span class="tag">1 bao</span><span class="det">Esponjoso, al vapor, con relleno jugoso; delicadamente glaseado.</span></div><span class="precio">$5,50</span></div>
+              <div class="item"><div><strong>Rollitos primavera</strong><span class="tag">3 rollitos + salsa</span><span class="det">Fritura a punto, relleno especiado y final con salsa agridulce elegante.</span></div><span class="precio">$3,90</span></div>
             </div>
           </div>
 
@@ -322,33 +339,33 @@
             <h3>Sushi</h3>
             <p class="sub">8 bocados</p>
             <div class="lista">
-              <div class="item"><div><strong>California</strong></div><span class="precio">$7,50</span></div>
-              <div class="item"><div><strong>Philadelphia</strong></div><span class="precio">$8,90</span></div>
-              <div class="item"><div><strong>Costa Nikkei</strong></div><span class="precio">$10,00</span></div>
-              <div class="item"><div><strong>Rollo de tempura</strong></div><span class="precio">$9,00</span></div>
+              <div class="item"><div><strong>California</strong><span class="det">Uramaki con kanikama, aguacate y pepino; ajonjolí tostado y salsa aromática.</span></div><span class="precio">$7,50</span></div>
+              <div class="item"><div><strong>Philadelphia</strong><span class="det">Salmón ahumado con queso crema, pepino y ponzu de limón sutil.</span></div><span class="precio">$8,90</span></div>
+              <div class="item"><div><strong>Costa Nikkei</strong><span class="det">Camarón, aguacate y maduro con glaseado de maracuyá y toque de ají.</span></div><span class="precio">$9,00</span></div>
+              <div class="item"><div><strong>Rollo de tempura</strong><span class="det">Cobertura tempura crujiente con camarón, aguacate y queso crema; con tentsuyu de jengibre.</span></div><span class="precio">$9,00</span></div>
             </div>
 
             <h3 style="margin-top:46px">Ecuador en un rollo</h3>
             <p class="sub">8 bocados</p>
             <div class="lista">
-              <div class="item"><div><strong>Rollo de Encebollado</strong></div><span class="precio">$9,00</span></div>
-              <div class="item"><div><strong>Rollo Tigrillo</strong><small>Verde tipo tigrillo</small></div><span class="precio">$7,50</span></div>
-              <div class="item"><div><strong>Rollo de Llapingacho</strong><small>Base de papa</small></div><span class="precio">$9,00</span></div>
-              <div class="item"><div><strong>Rollo de Menestra con carne mechada</strong><small>Base de arroz</small></div><span class="precio">$9,00</span></div>
+              <div class="item"><div><strong>Rollo de Encebollado</strong><span class="det">Yuca con nori, camarón y albacora en lasca, y curtido de paiteña; caldo aparte para un final profundo.</span></div><span class="precio">$9,00</span></div>
+              <div class="item"><div><strong>Rollo Tigrillo</strong><span class="tag">Verde tipo tigrillo</span><span class="det">Verde majado con chicharrón y queso; servido con salsa tipo bistec, potente y reconfortante.</span></div><span class="precio">$7,50</span></div>
+              <div class="item"><div><strong>Rollo de Llapingacho</strong><span class="tag">Base de papa</span><span class="det">Papa dorada rellena de queso, el infaltable chorizo ambateño, curtido y aguacate, con salsa de maní natural.</span></div><span class="precio">$9,00</span></div>
+              <div class="item"><div><strong>Rollo de Menestra con carne mechada</strong><span class="tag">Base de arroz</span><span class="det">Arroz aderezado, menestra espesa y carne deshilachada, con el queso que no puede faltar; estructura cuidada y sabor que permanece.</span></div><span class="precio">$9,00</span></div>
             </div>
           </div>
 
           <div class="grupo chuchaqui revela" style="grid-column:1 / -1">
             <h3 class="serif">Festival del Chuchaqui</h3>
-            <p class="sub">Ceviches y tigrillos · <b>Solo sábados</b></p>
+            <p class="sub">Ceviches y tigrillos · <b>Fines de semana</b></p>
             <div class="carta" style="gap:0 70px;margin-top:10px">
               <div>
-                <div class="item"><div><strong>Mixto</strong><small>Si solo es amanecida · 2 mariscos a elección</small></div><span class="precio">$9,00</span></div>
-                <div class="item"><div><strong>Triple</strong><small>Si la cabeza te estalla · tú decides los 3</small></div><span class="precio">$12,00</span></div>
+              <div class="item"><div><strong>Mixto</strong><span class="tag">Si solo es amanecida</span><span class="det">2 mariscos a tu elección.</span></div><span class="precio">$9,00</span></div>
+              <div class="item"><div><strong>Triple</strong><span class="tag">Si la cabeza te estalla</span><span class="det">Tú decides cómo completar los 3.</span></div><span class="precio">$12,00</span></div>
               </div>
               <div>
-                <div class="item"><div><strong>Full</strong><small>Si tienes alucinaciones y juras que nunca más · tarrina de 1 litro</small></div><span class="precio">$15,00</span></div>
-                <div class="item"><div><strong>Tigrillo mixto</strong><small>Si no estabas en la farra o no te gustan los mariscos</small></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Full</strong><span class="tag">Si tienes alucinaciones y juras que nunca más</span><span class="det">1 litro con todos los mariscos.</span></div><span class="precio">$15,00</span></div>
+              <div class="item"><div><strong>Tigrillo mixto</strong><span class="tag">Si no estabas en la farra o no te gustan los mariscos</span><span class="det">Tú decides: doble queso, doble chicharrón o queso y chicharrón; acompañado de 2 huevos a tu gusto y salsa de la casa.</span></div><span class="precio">$6,00</span></div>
               </div>
             </div>
             <p class="nota-cafe">El café / té es gratis… pero te recomendamos con una cerveza.</p>
@@ -362,43 +379,44 @@
           <div class="grupo">
             <h3>Bebidas soft</h3>
             <div class="lista">
-              <div class="item"><div><strong>Limonada de piña con jengibre</strong></div><span class="precio">$2,50</span></div>
-              <div class="item"><div><strong>Jugo de mango con leche de coco</strong><small>Smoothie</small></div><span class="precio">$2,50</span></div>
-              <div class="item"><div><strong>Guanábana tropical</strong><small>Con piña y canela suave</small></div><span class="precio">$2,50</span></div>
+              <div class="item"><div><strong>Limonada de piña</strong><span class="det">Con jengibre</span></div><span class="precio">$2,50</span></div>
+              <div class="item"><div><strong>Jugo de mango con leche de coco</strong><span class="det">Smoothie</span></div><span class="precio">$2,50</span></div>
+              <div class="item"><div><strong>Guanábana tropical</strong><span class="det">Con piña y canela suave</span></div><span class="precio">$2,50</span></div>
               <div class="item"><div><strong>Té helado de maracuyá</strong></div><span class="precio">$2,50</span></div>
               <div class="item"><div><strong>Limonada imperial / normal</strong></div><span class="precio">$2,00</span></div>
               <div class="item"><div><strong>Gaseosas</strong></div><span class="precio">$1,50</span></div>
               <div class="item"><div><strong>Agua sin gas</strong></div><span class="precio">$1,00</span></div>
-              <div class="item"><div><strong>Agua con gas</strong></div><span class="precio">$1,00</span></div>
+              <div class="item"><div><strong>Agua con gas</strong></div><span class="precio">$1,50</span></div>
             </div>
 
             <h3 style="margin-top:46px">Bebidas no soft</h3>
             <p class="mini">Cerveza</p>
-            <div class="item"><div><strong>Club</strong></div><span class="precio">$2,50</span></div>
-            <div class="item"><div><strong>Heineken</strong></div><span class="precio">$2,50</span></div>
-            <div class="item"><div><strong>Modelo</strong></div><span class="precio">$3,50</span></div>
+              <div class="item"><div><strong>Club</strong></div><span class="precio">$2,50</span></div>
+              <div class="item"><div><strong>Heineken</strong></div><span class="precio">$2,50</span></div>
+              <div class="item"><div><strong>Modelo</strong></div><span class="precio">$3,50</span></div>
+              <div class="item"><div><strong>Corona</strong></div><span class="precio">$3,50</span></div>
+              <div class="item"><div><strong>Michelada</strong><span class="det">Elige tu cerveza y la preparamos michelada.</span></div><span class="precio">+ $1,50</span></div>
             <p class="mini">Copa de vino</p>
-            <div class="item"><div><strong>Blanco</strong></div><span class="precio">$5,00</span></div>
-            <div class="item"><div><strong>Tinto</strong></div><span class="precio">$4,00</span></div>
+              <div class="item"><div><strong>Blanco</strong></div><span class="precio">$4,00</span></div>
+              <div class="item"><div><strong>Tinto</strong></div><span class="precio">$5,00</span></div>
           </div>
 
           <div class="grupo">
             <h3>Cócteles</h3>
             <div class="lista">
-              <div class="item"><div><strong>Margarita Samurai</strong><small>Mango y maracuyá</small></div><span class="precio">$6,00</span></div>
-              <div class="item"><div><strong>Tsunami de Pasión</strong><small>Ron o tequila</small></div><span class="precio">$6,00</span></div>
-              <div class="item"><div><strong>Negroni de Ají</strong><small>Bourbon</small></div><span class="precio">$6,00</span></div>
-              <div class="item"><div><strong>Mojito de Yuzu y Hierba Buena</strong></div><span class="precio">$6,00</span></div>
-              <div class="item"><div><strong>Paloma de Toronja y Jengibre</strong></div><span class="precio">$6,00</span></div>
-              <div class="item"><div><strong>Espresso Yakumate</strong><small>Cold brew</small></div><span class="precio">$6,00</span></div>
-              <div class="item"><div><strong>Tempura Sour de Maracuyá</strong></div><span class="precio">$6,00</span></div>
-              <div class="item"><div><strong>Wasabi Garden Spritz</strong></div><span class="precio">$6,00</span></div>
-              <div class="item"><div><strong>Tigrillo Highball</strong><small>Bourbon ahumado</small></div><span class="precio">$6,00</span></div>
-              <div class="item"><div><strong>Highball de Whisky Ahumado con Mango</strong></div><span class="precio">$8,00</span></div>
-              <div class="item"><div><strong>Whisky Cherry Kyoto</strong><small>Whisky ahumado + cereza</small></div><span class="precio">$8,00</span></div>
-              <div class="item"><div><strong>Jäger Cola-Asian</strong><small>Jäger + cola + cítrico</small></div><span class="precio">$8,00</span></div>
-              <div class="item"><div><strong>Whisky Electrón</strong><small>Whisky + jengibre + energizante</small></div><span class="precio">$8,00</span></div>
-              <div class="item"><div><strong>Jäger Black Shock</strong><small>Jäger + espresso + energizante</small></div><span class="precio">$8,00</span></div>
+              <div class="item"><div><strong>Margarita Samurai de mango y maracuyá</strong><span class="det">Tequila · Maracuyá · Mango · Lima</span></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Tsunami de Pasión</strong><span class="det">Ron blanco · Maracuyá · Jengibre · Lima · Soda</span></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Negroni de Ají</strong><span class="det">Bourbon · Vermut rojo · Bitter · Ají líquido</span></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Mojito de Yuzu y Hierba Buena</strong><span class="det">Ron blanco · Yuzu (licor de naranja) · Lima · Soda · Hierba buena</span></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Paloma de Toronja y Jengibre</strong><span class="det">Tequila · Toronja · Jengibre · Lima</span></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Espresso Yakumate</strong><span class="tag">Cold brew</span><span class="det">Vodka · Cold brew / espresso · Jarabe de vainilla · Licor de cacao</span></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Tempura Sour de Maracuyá</strong><span class="det">Vodka · Maracuyá · Limón · Jarabe simple · Clara de huevo</span></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Wasabi Garden Spritz</strong><span class="det">Bitter · Soda · Pepino · Wasabi · Menta</span></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Tigrillo Highball</strong><span class="det">Bourbon ahumado · Limón · Canela · 1 gota de ají líquido</span></div><span class="precio">$6,00</span></div>
+              <div class="item"><div><strong>Whisky Cherry Kyoto</strong><span class="det">Whisky · Cereza · Limón · Bitter · Soda</span></div><span class="precio">$8,00</span></div>
+              <div class="item"><div><strong>Jäger Cola-Asian</strong><span class="det">Jägermeister · Limón · Jarabe simple · Soda</span></div><span class="precio">$8,00</span></div>
+              <div class="item"><div><strong>Whisky Electrón</strong><span class="det">Bourbon ahumado · Jengibre · Limón · Energizante</span></div><span class="precio">$8,00</span></div>
+              <div class="item"><div><strong>Jäger Black Shock</strong><span class="det">Jägermeister · Espresso · Jarabe de vainilla · Energizante</span></div><span class="precio">$8,00</span></div>
             </div>
           </div>
         </div>
@@ -449,10 +467,16 @@
         <div class="revela">
           <p class="direccion">📍 VIU Plaza<small>Av. Río Zamora y Río Cenepa · Valle de los Chillos</small></p>
           <ul class="ventajas">
-            <li><svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v6a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-6zm2.2-1h9.6l-1-3H8.2l-1 3zM7.5 14a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm9 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>Parqueadero cerrado</li>
-            <li><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3zm-1.2 13.2l5.7-5.7-1.4-1.4-4.3 4.3-2-2-1.4 1.4 3.4 3.4z"/></svg>Seguridad</li>
-            <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4l3.3 2-1 1.7L11 13V6h2v6.4z"/></svg>Lunes a domingo · 13:00 – 22:30</li>
-            <li><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg>Festival del Chuchaqui: solo sábados</li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11v6a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-6zm2.2-1h9.6l-1-3H8.2l-1 3zM7.5 14a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm9 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg><span><strong>+110 parqueaderos cubiertos</strong><br><small style="color:var(--tenue)">Estacionamiento cerrado dentro de VIU Plaza</small></span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3zm-1.2 13.2l5.7-5.7-1.4-1.4-4.3 4.3-2-2-1.4 1.4 3.4 3.4z"/></svg><span><strong>Seguridad</strong><br><small style="color:var(--tenue)">Llega y disfruta con total tranquilidad</small></span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4l3.3 2-1 1.7L11 13V6h2v6.4z"/></svg><div class="horario-tabla">
+                <div><span>Martes – Miércoles</span><b>13:00 – 20:00</b></div>
+                <div><span>Jueves – Viernes</span><b>13:00 – 24:00</b></div>
+                <div><span>Sábado</span><b>09:00 – 24:00</b></div>
+                <div><span>Domingo</span><b>09:00 – 18:00</b></div>
+                <div class="cerrado"><span>Lunes</span><b>Cerrado</b></div>
+              </div></li>
+            <li><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg>Festival del Chuchaqui: fines de semana</li>
           </ul>
           <div class="botones">
             <a href="https://www.google.com/maps/place/AQUISHI/@-0.2989577,-78.4516981,17z" class="btn" target="_blank" rel="noopener">Google Maps</a>
@@ -488,7 +512,7 @@
             </select>
           </div>
           <div class="campo"><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
-          <div class="campo"><label for="hora">Hora</label><input id="hora" type="time" min="13:00" max="22:00" step="900" required></div>
+          <div class="campo"><label for="hora">Hora</label><input id="hora" type="time" min="09:00" max="23:30" step="900" required></div>
           <div class="campo ancho"><label for="notas">Comentarios (cumpleaños, alergias…)</label><textarea id="notas"></textarea></div>
           <button type="submit" class="btn">Enviar por WhatsApp</button>
         </form>
@@ -517,8 +541,9 @@
         <ul>
           <li><a href="https://wa.me/593984497018" target="_blank" rel="noopener">📲 098 449 7018</a></li>
           <li>📍 VIU Plaza – Av. Río Zamora y Río Cenepa, Valle de los Chillos</li>
-          <li>🕐 Lunes a domingo, 13:00 – 22:30</li>
-          <li>🚗 Parqueadero cerrado y seguridad</li>
+          <li>🕐 Mar–Mié 13:00–20:00 · Jue–Vie 13:00–24:00</li>
+          <li>🕐 Sáb 09:00–24:00 · Dom 09:00–18:00 · Lun cerrado</li>
+          <li>🚗 +110 parqueaderos cubiertos y seguridad</li>
           <li><a href="https://www.instagram.com/aquishi_ec/" target="_blank" rel="noopener">Instagram @aquishi_ec</a></li>
         </ul>
       </div>
@@ -546,7 +571,7 @@
     document.getElementById('menuToggle').addEventListener('click', () => nav.classList.toggle('abierto'));
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('abierto')));
 
-    // Pestañas Comida / Bebidas
+    // Pestañas Cocina / Bebidas
     document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(x => x.classList.remove('activo'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('activo'));
@@ -564,10 +589,34 @@
     const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
     document.getElementById('fecha').min = hoy.toISOString().split('T')[0];
 
+    function alertaHorario(txt) {
+      let el = document.getElementById('avisoHorario');
+      if (!el) {
+        el = document.createElement('p'); el.id = 'avisoHorario';
+        el.style.cssText = 'grid-column:1/-1;color:#ff6b6b;font-size:.85rem;margin:-6px 0 0';
+        document.querySelector('#formReserva .btn').before(el);
+      }
+      el.textContent = txt;
+    }
+
     // Formulario -> WhatsApp
     document.getElementById('formReserva').addEventListener('submit', e => {
       e.preventDefault();
       const v = id => document.getElementById(id).value.trim();
+      // Horario: [abre, cierra] en minutos por día (0 = domingo)
+      const HORARIO = { 0: [540, 1080], 1: null, 2: [780, 1200], 3: [780, 1200], 4: [780, 1440], 5: [780, 1440], 6: [540, 1440] };
+      const dia = new Date(v('fecha') + 'T12:00').getDay();
+      const [hh, mm] = v('hora').split(':').map(Number);
+      const rango = HORARIO[dia];
+      const hora = document.getElementById('hora');
+      if (!rango) { hora.setCustomValidity(''); alertaHorario('Los lunes estamos cerrados. Elige otro día 🙏'); return; }
+      const min = hh * 60 + mm;
+      if (min < rango[0] || min > rango[1] - 30) {
+        const fmt = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+        alertaHorario(`Ese día atendemos de ${fmt(rango[0])} a ${rango[1] === 1440 ? '24:00' : fmt(rango[1])}. Elige una hora dentro del horario.`);
+        return;
+      }
+      alertaHorario('');
       const f = v('fecha') ? new Date(v('fecha') + 'T12:00').toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
       let msg = `Hola Aquishi 👋, quisiera reservar:\n\n• Nombre: ${v('nombre')}\n• Personas: ${v('personas')}\n• Fecha: ${f}\n• Hora: ${v('hora')}`;
       if (v('notas')) msg += `\n• Comentarios: ${v('notas')}`;
